@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' - UMGC Property Rentals'">UMGC Property Rentals</title>
+    <!-- Bootstrap 5.3.8 WebJar -->
+    <link rel="stylesheet" th:href="@{/webjars/github-com-twbs-bootstrap-/5.3.8/dist/css/bootstrap.min.css}">
+    <!-- DataTables 2.3.7 WebJar -->
+    <link rel="stylesheet" th:href="@{/webjars/datatables/2.3.7/css/dataTables.dataTables.min.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/properties}">UMGC Property Rentals</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/properties}">Properties</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/features}">Features</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/inquiries}">Inquiries</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/staff}">Staff</a></li>
+            </ul>
+            <a class="btn btn-outline-light btn-sm" th:href="@{/staff/login}">Staff Login</a>
+        </div>
+    </div>
+</nav>
+
+<div th:fragment="alerts" class="container">
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+</div>
+
+<div th:fragment="scripts">
+    <!-- jQuery 4.0.0 WebJar -->
+    <script th:src="@{/webjars/jquery/4.0.0/dist/jquery.min.js}"></script>
+    <!-- Bootstrap 5.3.8 JS Bundle WebJar -->
+    <script th:src="@{/webjars/github-com-twbs-bootstrap-/5.3.8/dist/js/bootstrap.bundle.min.js}"></script>
+    <!-- DataTables 2.3.7 WebJar -->
+    <script th:src="@{/webjars/datatables/2.3.7/js/dataTables.min.js}"></script>
+</div>
+
+</body>
+</html>

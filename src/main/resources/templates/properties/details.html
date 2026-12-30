@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Property Details')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 th:text="${property.address}">Property Address</h2>
+        <div>
+            <a th:href="@{/properties/{id}/edit(id=${property.id})}" class="btn btn-warning">Edit Property</a>
+            <a th:href="@{/properties}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Core Info & Features -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-dark text-white">Property Specifications</div>
+                <div class="card-body">
+                    <p class="fs-4 fw-bold text-success"
+                       th:text="'$' + ${#numbers.formatDecimal(property.rentPerMonth, 1, 'COMMA', 2, 'POINT')} + ' / month'"></p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><strong>Square Footage:</strong> <span th:text="${property.squareFootage}"></span> sq ft</li>
+                        <li class="list-group-item"><strong>Bedrooms:</strong> <span th:text="${property.bedrooms}"></span></li>
+                        <li class="list-group-item"><strong>Full Baths:</strong> <span th:text="${property.fullBaths}"></span></li>
+                        <li class="list-group-item"><strong>Half Baths:</strong> <span th:text="${property.halfBaths}"></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Features Management -->
+            <div class="card mb-4">
+                <div class="card-header bg-light fw-semibold">Features</div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <span th:if="${#sets.isEmpty(property.features)}" class="text-muted">No features assigned yet.</span>
+                        <span th:each="f : ${property.features}" class="badge bg-primary me-2 mb-2 p-2">
+                            <span th:text="${f.name}"></span>
+                            <form th:action="@{/properties/{pid}/features/{fid}/remove(pid=${property.id},fid=${f.id})}"
+                                  method="post" class="d-inline ms-1">
+                                <button type="submit" class="btn-close btn-close-white btn-sm" aria-label="Remove"></button>
+                            </form>
+                        </span>
+                    </div>
+                    <form th:action="@{/properties/{pid}/features/add(pid=${property.id})}" method="post" class="d-flex gap-2">
+                        <select name="featureId" class="form-select" required>
+                            <option value="">Select a feature...</option>
+                            <option th:each="f : ${allFeatures}" th:value="${f.id}" th:text="${f.name}"></option>
+                        </select>
+                        <button type="submit" class="btn btn-outline-primary">Add</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Photos & Tenant Inquiry Form -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-light fw-semibold">Photos</div>
+                <div class="card-body">
+                    <div class="row g-2 mb-3">
+                        <div th:if="${#lists.isEmpty(property.photos)}" class="text-muted">No photos uploaded yet.</div>
+                        <div class="col-6" th:each="ph : ${property.photos}">
+                            <div class="card">
+                                <img th:src="${ph.imageUrl}" class="card-img-top" th:alt="${ph.caption}"
+                                     style="height: 150px; object-fit: cover;">
+                                <div class="card-body p-2 d-flex justify-content-between align-items-center">
+                                    <small class="text-muted" th:text="${ph.caption}"></small>
+                                    <form th:action="@{/properties/{pid}/photos/{phid}/delete(pid=${property.id},phid=${ph.id})}"
+                                          method="post">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">&times;</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form th:action="@{/properties/{pid}/photos(pid=${property.id})}" th:object="${photo}" method="post">
+                        <div class="row g-2">
+                            <div class="col-7">
+                                <input type="text" th:field="*{imageUrl}" class="form-control form-control-sm"
+                                       placeholder="Image URL (/images/... or https://...)" required>
+                            </div>
+                            <div class="col-3">
+                                <input type="text" th:field="*{caption}" class="form-control form-control-sm" placeholder="Caption">
+                            </div>
+                            <div class="col-2">
+                                <button type="submit" class="btn btn-sm btn-outline-success w-100">Add</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact / Inquiry Form for Prospective Tenants -->
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">Inquire About This Property</div>
+                <div class="card-body">
+                    <form th:action="@{/inquiries/property/{pid}(pid=${property.id})}" th:object="${inquiry}" method="post">
+                        <div class="mb-2">
+                            <label class="form-label">Your Name *</label>
+                            <input type="text" th:field="*{senderName}" class="form-control" required>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Email *</label>
+                                <input type="email" th:field="*{senderEmail}" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone</label>
+                                <input type="text" th:field="*{senderPhone}" class="form-control">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message / Questions *</label>
+                            <textarea th:field="*{message}" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

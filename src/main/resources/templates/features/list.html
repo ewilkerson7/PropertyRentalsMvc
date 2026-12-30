@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Features')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container">
+    <h2 class="mb-3">Manage Property Features</h2>
+
+    <div class="card mb-4">
+        <div class="card-header bg-light fw-semibold">Add New Feature</div>
+        <div class="card-body">
+            <form th:action="@{/features}" th:object="${feature}" method="post" class="row g-3">
+                <div class="col-md-4">
+                    <input type="text" th:field="*{name}" class="form-control" placeholder="Feature Name" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" th:field="*{description}" class="form-control" placeholder="Description">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="f : ${features}">
+            <td th:text="${f.name}"></td>
+            <td th:text="${f.description}"></td>
+            <td>
+                <a th:href="@{/features/{id}/edit(id=${f.id})}" class="btn btn-sm btn-warning">Edit</a>
+                <form th:action="@{/features/{id}/delete(id=${f.id})}" method="post" class="d-inline"
+                      onsubmit="return confirm('Delete this feature?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

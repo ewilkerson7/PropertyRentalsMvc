@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Edit Feature')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container" style="max-width: 600px;">
+    <h2>Edit Feature</h2>
+    <form th:action="@{/features/{id}(id=${feature.id})}" th:object="${feature}" method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">Feature Name *</label>
+            <input type="text" th:field="*{name}" class="form-control" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{name}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <input type="text" th:field="*{description}" class="form-control">
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Update Feature</button>
+            <a th:href="@{/features}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

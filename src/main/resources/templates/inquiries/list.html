@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inquiries')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="container">
+    <h2 class="mb-3">Prospective Tenant Inquiries</h2>
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>Date</th>
+            <th>Property</th>
+            <th>Name</th>
+            <th>Email / Phone</th>
+            <th>Message</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="inq : ${inquiries}">
+            <td th:text="${#temporals.format(inq.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+            <td>
+                <a th:href="@{/properties/{id}(id=${inq.property.id})}" th:text="${inq.property.address}"></a>
+            </td>
+            <td th:text="${inq.senderName}"></td>
+            <td>
+                <div th:text="${inq.senderEmail}"></div>
+                <small class="text-muted" th:text="${inq.senderPhone}"></small>
+            </td>
+            <td th:text="${inq.message}"></td>
+            <td>
+                <form th:action="@{/inquiries/{id}/delete(id=${inq.id})}" method="post"
+                      onsubmit="return confirm('Delete this inquiry?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
