@@ -53,5 +53,5 @@ INSERT INTO inquiries (id, property_id, sender_name, sender_email, sender_phone,
 -- ==========================================
 -- Note: Replace the placeholder hash with a real BCrypt hash if you add Spring Security later.
 INSERT INTO staff_users (id, username, password_hash, full_name, role) VALUES
-(1, 'admin', '$2a$10$REPLACE_WITH_REAL_BCRYPT_HASH_FOR_DEMO', 'UMGC Office Admin', 'ADMIN'),
-(2, 'staff1', '$2a$10$REPLACE_WITH_REAL_BCRYPT_HASH_FOR_DEMO', 'Alex Morgan', 'OFFICE_STAFF');
+(1, 'admin', '$2a$10$z3OR3AH2DxUrjI0eka98/OlDwceqG6jG8ub5RnEhz4GRm8sIfO.2a', 'UMGC Office Admin', 'ADMIN'),
+(2, 'staff1', '$2a$10$z3OR3AH2DxUrjI0eka98/OlDwceqG6jG8ub5RnEhz4GRm8sIfO.2a', 'Alex Morgan', 'OFFICE_STAFF');
