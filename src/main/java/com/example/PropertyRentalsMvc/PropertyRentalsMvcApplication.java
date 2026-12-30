@@ -8,6 +8,7 @@ public class PropertyRentalsMvcApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(PropertyRentalsMvcApplication.class, args);
+
 	}
 
 }
