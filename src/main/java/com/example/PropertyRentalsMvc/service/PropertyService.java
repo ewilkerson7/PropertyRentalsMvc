@@ -59,7 +59,13 @@ public class PropertyService {
     @Transactional(readOnly = true)
     public Optional<Property> getPropertyById(Long id) {
         try {
-            return propertyRepository.findById(id);
+
+            Optional<Property> opt = propertyRepository.findById(id);
+            opt.ifPresent(p -> {
+                p.getFeatures().size();
+                p.getPhotos().size();
+            });
+            return opt;
         } catch (DataAccessException e) {
             logger.error("Database error while retrieving property ID: " + id, e);
             throw new RuntimeException("Failed to retrieve property with ID: " + id, e);

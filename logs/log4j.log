@@ -1,3 +1,23 @@
 2026-12-29 20:40:42 INFO  HomeController:14 - Redirecting root URL (/) to /properties
 2026-12-29 20:40:43 INFO  HomeController:14 - Redirecting root URL (/) to /properties
 2026-12-29 21:26:58 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-30 18:02:09 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-30 18:05:33 INFO  PropertyService:74 - Searching properties with filters - maxRent: null, minBedrooms: null, feature: 
+2026-12-30 18:05:38 INFO  PropertyService:74 - Searching properties with filters - maxRent: null, minBedrooms: null, feature: 
+2026-12-30 18:06:03 INFO  PropertyService:74 - Searching properties with filters - maxRent: null, minBedrooms: null, feature: 
+2026-12-30 18:06:07 INFO  PropertyService:74 - Searching properties with filters - maxRent: null, minBedrooms: null, feature: 
+2026-12-30 20:05:51 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-30 20:05:53 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 13:02:52 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 13:02:55 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 13:13:39 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 13:33:24 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 13:33:47 INFO  PropertyService:102 - Updated property ID: 3
+2026-12-31 13:34:07 INFO  Property:178 - Added feature 'Hardwood Floors' to property ID: 3
+2026-12-31 13:38:58 INFO  InquiryService:35 - Submitting inquiry for property ID: 3 from ewilkerson@gmail.com
+2026-12-31 13:41:39 INFO  FeatureService:68 - Updated feature ID: 1
+2026-12-31 13:41:49 INFO  FeatureService:68 - Updated feature ID: 1
+2026-12-31 13:42:52 INFO  PropertyService:80 - Searching properties with filters - maxRent: 1575.00, minBedrooms: null, feature: 
+2026-12-31 13:42:55 INFO  PropertyService:80 - Searching properties with filters - maxRent: 1575.00, minBedrooms: null, feature: 
+2026-12-31 13:46:31 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 13:55:10 INFO  HomeController:14 - Redirecting root URL (/) to /properties

@@ -21,7 +21,8 @@
                 <div class="card-header bg-dark text-white">Property Specifications</div>
                 <div class="card-body">
                     <p class="fs-4 fw-bold text-success"
-                       th:text="'$' + ${#numbers.formatDecimal(property.rentPerMonth, 1, 'COMMA', 2, 'POINT')} + ' / month'"></p>
+                       th:text="${property.rentPerMonth != null ? '$' + #numbers.formatDecimal(property.rentPerMonth, 1, 'COMMA', 2, 'POINT') + ' / month' : 'N/A'}"
+                    ></p>
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item"><strong>Square Footage:</strong> <span th:text="${property.squareFootage}"></span> sq ft</li>
                         <li class="list-group-item"><strong>Bedrooms:</strong> <span th:text="${property.bedrooms}"></span></li>
