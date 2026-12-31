@@ -7,7 +7,13 @@ import com.example.PropertyRentalsMvc.service.FeatureService;
 import com.example.PropertyRentalsMvc.service.PropertyService;
 import jakarta.validation.Valid;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.UUID;
+
 import org.apache.log4j.Logger;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,6 +24,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -210,14 +217,40 @@ public class PropertyViewController {
 
     @PostMapping("/{propertyId}/photos")
     public String addPhoto(@PathVariable Long propertyId,
-                           @Valid @ModelAttribute("photo") Photo photo,
-                           BindingResult bindingResult,
+                           @RequestParam(value = "imageFile", required = false) MultipartFile imageFile,
+                           @RequestParam(value = "imageUrl", required = false) String imageUrl,
+                           @RequestParam(value = "caption", required = false) String caption,
                            RedirectAttributes redirectAttributes) {
-        if (bindingResult.hasErrors()) {
-            redirectAttributes.addFlashAttribute("errorMessage", "Invalid photo URL or details.");
-            return "redirect:/properties/" + propertyId;
-        }
         try {
+            String finalUrl = null;
+
+            if (imageFile != null && !imageFile.isEmpty()) {
+                // Basic content-type check
+                String contentType = imageFile.getContentType();
+                if (contentType == null || !contentType.startsWith("image/")) {
+                    redirectAttributes.addFlashAttribute("errorMessage", "Only image files are allowed.");
+                    return "redirect:/properties/" + propertyId;
+                }
+
+                Path uploadDir = Paths.get("uploads");
+                Files.createDirectories(uploadDir);
+
+                String original = imageFile.getOriginalFilename();
+                String ext = (original != null && original.contains("."))
+                        ? original.substring(original.lastIndexOf("."))
+                        : ".jpg";
+               String filename = UUID.randomUUID() + ext;
+
+                Files.copy(imageFile.getInputStream(), uploadDir.resolve(filename), StandardCopyOption.REPLACE_EXISTING);
+                finalUrl = "/uploads/" + filename;
+            } else if (imageUrl != null && !imageUrl.isBlank()) {
+                finalUrl = imageUrl.trim();
+            } else {
+                redirectAttributes.addFlashAttribute("errorMessage", "Please upload an image file or enter an image URL.");
+                return "redirect:/properties/" + propertyId;
+            }
+
+            Photo photo = new Photo(finalUrl, caption);
             propertyService.addPhotoToProperty(propertyId, photo);
             redirectAttributes.addFlashAttribute("successMessage", "Photo added successfully.");
         } catch (Exception e) {
