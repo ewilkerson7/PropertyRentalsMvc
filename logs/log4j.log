@@ -141,3 +141,17 @@ java.lang.IllegalArgumentException: Photo not found with ID: 13
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
 	at java.base/java.lang.Thread.run(Thread.java:1527)
 2026-12-31 18:19:40 INFO  PropertyService:186 - Deleted photo ID: 12
+2026-12-31 22:55:53 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 22:58:00 INFO  Property:156 - Added photo to property ID: 3
+2026-12-31 23:00:43 INFO  PropertyService:186 - Deleted photo ID: 14
+2026-12-31 23:16:45 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 23:16:48 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 23:19:28 INFO  Property:156 - Added photo to property ID: 3
+2026-12-31 23:21:07 INFO  Property:156 - Added photo to property ID: 3
+2026-12-31 23:21:17 INFO  PropertyService:186 - Deleted photo ID: 16
+2026-12-31 23:21:29 INFO  PropertyService:186 - Deleted photo ID: 15
+2026-12-31 23:24:23 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 23:24:25 INFO  HomeController:14 - Redirecting root URL (/) to /properties
+2026-12-31 23:24:58 INFO  Property:156 - Added photo to property ID: 3
+2026-12-31 23:39:35 INFO  PropertyService:186 - Deleted photo ID: 17
+2026-12-31 23:40:13 INFO  Property:156 - Added photo to property ID: 3

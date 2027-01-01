@@ -160,28 +160,16 @@
 </div>
 <script>
     const fileInput = document.getElementById('imageFile');
-    const urlInput = document.getElementById('imageUrl');
     const previewContainer = document.getElementById('photoPreviewContainer');
     const previewImg = document.getElementById('photoPreview');
 
     fileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (file) {
-            urlInput.value = '';
             previewImg.src = URL.createObjectURL(file);
             previewContainer.classList.remove('d-none');
         } else {
-            previewContainer.classList.add('d-none');
-        }
-    });
-
-    urlInput.addEventListener('input', (e) => {
-        const val = e.target.value.trim();
-        if (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('/')) {
-            fileInput.value = '';
-            previewImg.src = val;
-            previewContainer.classList.remove('d-none');
-        } else {
+            previewImg.src = '';
             previewContainer.classList.add('d-none');
         }
     });

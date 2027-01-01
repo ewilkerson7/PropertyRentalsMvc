@@ -232,7 +232,7 @@ public class PropertyViewController {
                     return "redirect:/properties/" + propertyId;
                 }
 
-                Path uploadDir = Paths.get("uploads");
+                Path uploadDir = Paths.get("src/main/resources/static/uploads").toAbsolutePath().normalize();
                 Files.createDirectories(uploadDir);
 
                 String original = imageFile.getOriginalFilename();
